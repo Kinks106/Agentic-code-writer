@@ -1,0 +1,323 @@
+/*
+ * Calculator UI Styles
+ * -------------------------------------------------
+ * This stylesheet defines the visual appearance and
+ * responsive behavior for the simple calculator UI.
+ * It follows the specification provided in the task.
+ */
+
+/* --------------------------------------------------------------------------
+   Root Variables – central place for theme colors, sizing, fonts, and spacing
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-bg: #f5f7fa;               /* Page background */
+  --color-calculator-bg: #ffffff;   /* Calculator container */
+  --color-display-bg: #e9ecef;      /* Display background */
+  --color-digit-bg: #f0f0f0;        /* Digits (neutral) */
+  --color-operator-bg: #ff9500;    /* Operators (accent) */
+  --color-control-bg: #d9534f;     /* Controls – clear, backspace, equals */
+  --color-text: #212529;            /* Primary text */
+  --color-display-text: #212529;    /* Display text */
+
+  /* Additional Colors for Todo App */
+  --color-primary: #4a90e2;        /* Primary accent colour */
+  --color-primary-dark: #357ab8;   /* Darker shade for hover */
+  --color-danger: #e74c3c;         /* Delete button colour */
+  --color-bg-todo: #ffffff;        /* Todo app container background */
+
+  /* Sizing */
+  --max-width-calculator: 400px;
+  --max-width-todo: 600px;
+  --spacing: 1rem;
+  --gap: 0.5rem;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;   /* 16px */
+  --font-size-display: 2rem; /* Larger for the display */
+  --font-size-btn: 1.125rem; /* 18px */
+  --font-size-header: 1.5rem;
+  --font-size-input: 1rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Global Styles
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing);
+}
+
+/* --------------------------------------------------------------------------
+   Calculator Container
+   -------------------------------------------------------------------------- */
+#calculator {
+  width: 100%;
+  max-width: var(--max-width-calculator);
+  background-color: var(--color-calculator-bg);
+  padding: var(--spacing);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* --------------------------------------------------------------------------
+   Display (read‑only input)
+   -------------------------------------------------------------------------- */
+.calculator__display {
+  width: 100%;
+  font-size: var(--font-size-display);
+  text-align: right;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-display-bg);
+  color: var(--color-display-text);
+}
+
+.calculator__display:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Keys – Grid Layout
+   -------------------------------------------------------------------------- */
+.calculator__keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* --------------------------------------------------------------------------
+   Button Base Styles
+   -------------------------------------------------------------------------- */
+.btn {
+  font-size: var(--font-size-btn);
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  color: #fff; /* default text colour – will be overridden if needed */
+}
+
+.btn:focus {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Modifier Classes – Colours per button type
+   -------------------------------------------------------------------------- */
+.btn--digit {
+  background-color: var(--color-digit-bg);
+  color: #212529;
+}
+
+.btn--digit:hover {
+  background-color: #d9d9d9;
+}
+
+.btn--operator {
+  background-color: var(--color-operator-bg);
+}
+
+.btn--operator:hover {
+  background-color: #e68a00;
+}
+
+.btn--control {
+  background-color: var(--color-control-bg);
+}
+
+.btn--control:hover {
+  background-color: #c9302c;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments – Mobile devices (Calculator)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --font-size-display: 1.5rem;
+    --font-size-btn: 1rem;
+  }
+
+  .calculator__display {
+    padding: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Todo App Styles – New Section
+   -------------------------------------------------------------------------- */
+
+/* Container for the Todo application */
+.todo-app {
+  width: 100%;
+  max-width: var(--max-width-todo);
+  background-color: var(--color-bg-todo);
+  padding: var(--spacing);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 2rem auto; /* ensure vertical spacing when page scrolls */
+}
+
+.todo-app h1 {
+  font-size: var(--font-size-header);
+  text-align: center;
+  margin-bottom: var(--gap);
+  color: var(--color-primary);
+}
+
+.todo-app .input-group {
+  display: flex;
+  gap: var(--gap);
+}
+
+.todo-app input[type="text"] {
+  flex: 1;
+  font-size: var(--font-size-input);
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+}
+
+.todo-app button.add-button {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.todo-app button.add-button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  margin-top: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fafafa;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.task-item label {
+  flex: 1;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.task-checkbox {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.delete-button:hover {
+  opacity: 0.8;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments – Todo App (≤ 600px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* Adjust font sizes for better readability on small screens */
+  :root {
+    --font-size-header: 1.25rem;
+    --font-size-input: 0.95rem;
+    --font-size-btn: 1rem;
+    --font-size-display: 1.75rem;
+  }
+
+  /* Make the todo container take almost full width */
+  .todo-app {
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+
+  /* Stack input and button vertically and make them full width */
+  .todo-app .input-group {
+    flex-direction: column;
+  }
+
+  .todo-app input[type="text"] {
+    width: 100%;
+    margin-bottom: var(--gap);
+  }
+
+  .todo-app button.add-button {
+    width: 100%;
+  }
+
+  /* Ensure touch targets meet accessibility minimums */
+  .task-checkbox,
+  .delete-button {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
